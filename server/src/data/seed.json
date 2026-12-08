@@ -1,74 +1,180 @@
 {
   "_note": "Starting data for the Job Coach Guide. Every place lists where the details came from (source) and the date our team last checked them. Evidence IDs match our Evidence Register (E/R numbers).",
   "towns": [
-    { "id": "sibu", "sort": 1, "name_en": "Sibu", "name_bm": "Sibu", "region_en": "Central Sarawak", "region_bm": "Sarawak Tengah" },
-    { "id": "kuching", "sort": 2, "name_en": "Kuching", "name_bm": "Kuching", "region_en": "Southern Sarawak", "region_bm": "Sarawak Selatan" },
-    { "id": "other", "sort": 3, "name_en": "Other town in Sarawak", "name_bm": "Bandar lain di Sarawak", "region_en": "Miri, Bintulu, Kapit and more", "region_bm": "Miri, Bintulu, Kapit dan lain-lain" }
+    {
+      "id": "sibu",
+      "sort": 1,
+      "name_en": "Sibu",
+      "name_bm": "Sibu",
+      "region_en": "Central Sarawak",
+      "region_bm": "Sarawak Tengah"
+    },
+    {
+      "id": "kuching",
+      "sort": 2,
+      "name_en": "Kuching",
+      "name_bm": "Kuching",
+      "region_en": "Southern Sarawak",
+      "region_bm": "Sarawak Selatan"
+    },
+    {
+      "id": "other",
+      "sort": 3,
+      "name_en": "Other town in Sarawak",
+      "name_bm": "Bandar lain di Sarawak",
+      "region_en": "Miri, Bintulu, Kapit and more",
+      "region_bm": "Miri, Bintulu, Kapit dan lain-lain"
+    }
   ],
   "levels": [
-    { "id": "low", "sort": 1, "name_en": "Low support", "name_bm": "Sokongan rendah", "desc_en": "Can do most tasks alone; needs help to find a job and settle in.", "desc_bm": "Boleh buat kebanyakan tugas sendiri; perlu bantuan untuk cari kerja dan menyesuaikan diri." },
-    { "id": "mod", "sort": 2, "name_en": "Moderate support", "name_bm": "Sokongan sederhana", "desc_en": "Needs a coach at work, clear routines and workplace guidance.", "desc_bm": "Perlukan jurulatih di tempat kerja, rutin yang jelas dan bimbingan." },
-    { "id": "sig", "sort": 3, "name_en": "Significant support", "name_bm": "Sokongan tinggi", "desc_en": "Needs close support every day and a sheltered or training setting first.", "desc_bm": "Perlukan sokongan rapat setiap hari dan tempat latihan atau terlindung dahulu." }
+    {
+      "id": "low",
+      "sort": 1,
+      "name_en": "Low support",
+      "name_bm": "Sokongan rendah",
+      "desc_en": "Can do most tasks alone; needs help to find a job and settle in.",
+      "desc_bm": "Boleh buat kebanyakan tugas sendiri; perlu bantuan untuk cari kerja dan menyesuaikan diri."
+    },
+    {
+      "id": "mod",
+      "sort": 2,
+      "name_en": "Moderate support",
+      "name_bm": "Sokongan sederhana",
+      "desc_en": "Needs a coach at work, clear routines and workplace guidance.",
+      "desc_bm": "Perlukan jurulatih di tempat kerja, rutin yang jelas dan bimbingan."
+    },
+    {
+      "id": "sig",
+      "sort": 3,
+      "name_en": "Significant support",
+      "name_bm": "Sokongan tinggi",
+      "desc_en": "Needs close support every day and a sheltered or training setting first.",
+      "desc_bm": "Perlukan sokongan rapat setiap hari dan tempat latihan atau terlindung dahulu."
+    }
   ],
   "places": [
     {
-      "id": "jkm-sibu", "town_id": "sibu", "kind": "jobcoach",
-      "name_en": "JKM Sibu (Pejabat Kebajikan Masyarakat Bahagian Sibu)", "name_bm": "JKM Sibu (Pejabat Kebajikan Masyarakat Bahagian Sibu)",
+      "id": "jkm-sibu",
+      "town_id": "sibu",
+      "kind": "jobcoach",
+      "name_en": "JKM Sibu (Pejabat Kebajikan Masyarakat Bahagian Sibu)",
+      "name_bm": "JKM Sibu (Pejabat Kebajikan Masyarakat Bahagian Sibu)",
       "what_en": "Free Job Coach Service for registered OKU: assessment, job matching, support at work and follow-up.",
       "what_bm": "Perkhidmatan Job Coach percuma untuk OKU berdaftar: penilaian, padanan kerja, sokongan di tempat kerja dan susulan.",
-      "phone": "084-330675", "phone_note_en": null, "phone_note_bm": null,
+      "phone": "084-330675",
+      "phone_note_en": null,
+      "phone_note_bm": null,
       "address": "Aras 3, Kompleks Islam Sarawak, Jalan Awang Ramli Amit, 96000 Sibu",
-      "email": null, "email_note_en": null, "email_note_bm": null,
-      "website": "https://www.jkm.gov.my",
-      "levels": "low,mod,sig", "last_checked": "2026-12-01", "source": "JKM Sibu notices in Sarawak Tribune and New Sarawak Tribune", "evidence": "R18"
+      "email": null,
+      "email_note_en": null,
+      "email_note_bm": null,
+      "website": "https://welfare.sarawak.gov.my/web/subpage/webpage_view/99",
+      "levels": "low,mod,sig",
+      "last_checked": "2026-12-01",
+      "source": "JKM Sibu notices in Sarawak Tribune and New Sarawak Tribune",
+      "evidence": "R18"
     },
     {
-      "id": "mcc-sibu", "town_id": "sibu", "kind": "skills",
-      "name_en": "Methodist Care Centre (MCC), Agape Centre", "name_bm": "Methodist Care Centre (MCC), Pusat Agape",
+      "id": "mcc-sibu",
+      "town_id": "sibu",
+      "kind": "skills",
+      "name_en": "Methodist Care Centre (MCC), Agape Centre",
+      "name_bm": "Methodist Care Centre (MCC), Pusat Agape",
       "what_en": "Employment training and open employment for young adults aged 18 and above.",
       "what_bm": "Latihan pekerjaan dan pekerjaan terbuka untuk dewasa muda berumur 18 tahun ke atas.",
-      "phone": "084-219914", "phone_note_en": null, "phone_note_bm": null,
+      "phone": "084-219914",
+      "phone_note_en": null,
+      "phone_note_bm": null,
       "address": "Agape Centre, Jalan Alan, Upper Lanang, 96000 Sibu",
-      "email": "methodistcare@hotmail.com", "email_note_en": null, "email_note_bm": null,
+      "email": "methodistcare@hotmail.com",
+      "email_note_en": null,
+      "email_note_bm": null,
       "website": null,
-      "levels": "mod,sig", "last_checked": "2026-12-02", "source": "MIND disability directory (mind.org.my)", "evidence": "E19 (form sent to MCC)"
+      "levels": "mod,sig",
+      "last_checked": "2026-12-02",
+      "source": "MIND disability directory (mind.org.my)",
+      "evidence": "E19 (form sent to MCC)"
     },
     {
-      "id": "jkm-sarawak-kch", "town_id": "kuching", "kind": "jobcoach",
-      "name_en": "JKM Sarawak (State Welfare Department)", "name_bm": "JKM Sarawak (Jabatan Kebajikan Masyarakat Negeri)",
+      "id": "jkm-sarawak-kch",
+      "town_id": "kuching",
+      "kind": "jobcoach",
+      "name_en": "JKM Sarawak (State Welfare Department)",
+      "name_bm": "JKM Sarawak (Jabatan Kebajikan Masyarakat Negeri)",
       "what_en": "Ask about the free Job Coach Service for registered OKU and which welfare office handles your area.",
       "what_bm": "Tanya tentang Perkhidmatan Job Coach percuma untuk OKU berdaftar dan pejabat kebajikan bagi kawasan anda.",
-      "phone": "082-514141", "phone_note_en": "24-hour Helpline Kebajikan", "phone_note_bm": "Helpline Kebajikan 24 jam",
+      "phone": "082-514141",
+      "phone_note_en": "24-hour Helpline Kebajikan",
+      "phone_note_bm": "Helpline Kebajikan 24 jam",
       "address": "Wisma Kebajikan, Lot 4273, Blok 14, Off Jalan Siol Kanan, 93050 Kuching",
-      "email": null, "email_note_en": null, "email_note_bm": null,
-      "website": "http://www.welfare.sarawak.gov.my/",
-      "levels": "low,mod,sig", "last_checked": "2026-12-08", "source": "Sarawak Tribune (Helpline Kebajikan) and MIND disability directory (address)", "evidence": "to add"
+      "email": null,
+      "email_note_en": null,
+      "email_note_bm": null,
+      "website": "https://welfare.sarawak.gov.my",
+      "levels": "low,mod,sig",
+      "last_checked": "2026-12-08",
+      "source": "Sarawak Tribune (Helpline Kebajikan) and MIND disability directory (address)",
+      "evidence": "to add"
     },
     {
-      "id": "pibakat-kch", "town_id": "kuching", "kind": "skills",
-      "name_en": "PIBAKAT – Youth and Adults Services (YAS)", "name_bm": "PIBAKAT – Perkhidmatan Belia dan Dewasa (YAS)",
+      "id": "pibakat-kch",
+      "town_id": "kuching",
+      "kind": "skills",
+      "name_en": "PIBAKAT – Youth and Adults Services (YAS)",
+      "name_bm": "PIBAKAT – Perkhidmatan Belia dan Dewasa (YAS)",
       "what_en": "Parent-led society with a programme for young adults with learning disabilities, including autism.",
       "what_bm": "Persatuan ibu bapa dengan program untuk dewasa muda kurang upaya pembelajaran, termasuk autisme.",
-      "phone": null, "phone_note_en": null, "phone_note_bm": null,
+      "phone": null,
+      "phone_note_en": null,
+      "phone_note_bm": null,
       "address": null,
-      "email": "pibakat@gmail.com", "email_note_en": "Email being confirmed", "email_note_bm": "E-mel sedang disahkan",
+      "email": "pibakat@gmail.com",
+      "email_note_en": "Email being confirmed",
+      "email_note_bm": "E-mel sedang disahkan",
       "website": null,
-      "levels": "mod,sig", "last_checked": "2026-12-02", "source": "MIND disability directory (mind.org.my)", "evidence": "E19 (form sent to PIBAKAT)"
+      "levels": "mod,sig",
+      "last_checked": "2026-12-02",
+      "source": "MIND disability directory (mind.org.my)",
+      "evidence": "E19 (form sent to PIBAKAT)"
     },
     {
-      "id": "jkm-sarawak-other", "town_id": "other", "kind": "jobcoach",
-      "name_en": "JKM Sarawak (State Welfare Department)", "name_bm": "JKM Sarawak (Jabatan Kebajikan Masyarakat Negeri)",
+      "id": "jkm-sarawak-other",
+      "town_id": "other",
+      "kind": "jobcoach",
+      "name_en": "JKM Sarawak (State Welfare Department)",
+      "name_bm": "JKM Sarawak (Jabatan Kebajikan Masyarakat Negeri)",
       "what_en": "Call to find your nearest welfare office and ask about the free Job Coach Service for registered OKU.",
       "what_bm": "Telefon untuk cari pejabat kebajikan terdekat dan tanya tentang Perkhidmatan Job Coach percuma untuk OKU berdaftar.",
-      "phone": "082-514141", "phone_note_en": "24-hour Helpline Kebajikan", "phone_note_bm": "Helpline Kebajikan 24 jam",
+      "phone": "082-514141",
+      "phone_note_en": "24-hour Helpline Kebajikan",
+      "phone_note_bm": "Helpline Kebajikan 24 jam",
       "address": null,
-      "email": null, "email_note_en": null, "email_note_bm": null,
-      "website": "http://www.welfare.sarawak.gov.my/",
-      "levels": "low,mod,sig", "last_checked": "2026-12-08", "source": "Sarawak Tribune (Helpline Kebajikan)", "evidence": "to add"
+      "email": null,
+      "email_note_en": null,
+      "email_note_bm": null,
+      "website": "https://welfare.sarawak.gov.my",
+      "levels": "low,mod,sig",
+      "last_checked": "2026-12-08",
+      "source": "Sarawak Tribune (Helpline Kebajikan)",
+      "evidence": "to add"
     }
   ],
   "not_listed": [
-    { "id": "saa", "town_id": "sibu", "name": "Sibu Autistic Association", "note_en": "Checked Dec 2026: no job coaching and no places for adults aged 19 to 35 right now.", "note_bm": "Disemak Dis 2026: tiada job coaching dan tiada tempat untuk dewasa berumur 19 hingga 35 buat masa ini.", "evidence": "E17" },
-    { "id": "kaa", "town_id": "kuching", "name": "Kuching Autistic Association", "note_en": "Checked Dec 2026: sheltered work is for its own students only, with no outside job placement; new places are for young children.", "note_bm": "Disemak Dis 2026: kerja terlindung hanya untuk pelajarnya sendiri, tiada penempatan kerja luar; tempat baharu untuk kanak-kanak kecil.", "evidence": "E16" }
+    {
+      "id": "saa",
+      "town_id": "sibu",
+      "name": "Sibu Autistic Association",
+      "note_en": "Checked Dec 2026: no job coaching and no places for adults aged 19 to 35 right now.",
+      "note_bm": "Disemak Dis 2026: tiada job coaching dan tiada tempat untuk dewasa berumur 19 hingga 35 buat masa ini.",
+      "evidence": "E17"
+    },
+    {
+      "id": "kaa",
+      "town_id": "kuching",
+      "name": "Kuching Autistic Association",
+      "note_en": "Checked Dec 2026: sheltered work is for its own students only, with no outside job placement; new places are for young children.",
+      "note_bm": "Disemak Dis 2026: kerja terlindung hanya untuk pelajarnya sendiri, tiada penempatan kerja luar; tempat baharu untuk kanak-kanak kecil.",
+      "evidence": "E16"
+    }
   ]
 }
