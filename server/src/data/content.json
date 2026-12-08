@@ -1,0 +1,35 @@
+{
+  "_note": "Fixed guide text. Coach questions come from the job coach role in R04 p.11; the preparation list comes from R04 p.7 and the JKM Job Coach Service requirements.",
+  "pathwaySteps": {
+    "jobcoach": {
+      "title_en": "Apply for free job coaching at JKM",
+      "title_bm": "Mohon job coach percuma di JKM",
+      "text_en": "Call or visit with your child's OKU card. JKM assesses your child, finds a suitable job and gives a coach at work.",
+      "text_bm": "Telefon atau pergi bersama kad OKU anak anda. JKM akan menilai, mencari kerja yang sesuai dan memberi jurulatih di tempat kerja."
+    },
+    "skills": {
+      "title_en": "Build work skills while you wait",
+      "title_bm": "Bina kemahiran kerja sementara menunggu",
+      "text_en": "A training centre helps your child practise real work and routines.",
+      "text_bm": "Pusat latihan membantu anak anda berlatih kerja sebenar dan rutin."
+    },
+    "home": {
+      "title_en": "Prepare at home",
+      "title_bm": "Bersedia di rumah",
+      "text_en": "Practise work habits, travel and money using the checklist in Step 5.",
+      "text_bm": "Latih tabiat kerja, perjalanan dan urusan wang dengan senarai semak di Langkah 5."
+    }
+  },
+  "questions": [
+    { "en": "Which local employers do you already work with?", "bm": "Majikan tempatan mana yang anda sudah bekerjasama?" },
+    { "en": "How will you prepare the workplace and my child's supervisor?", "bm": "Bagaimana anda akan sediakan tempat kerja dan penyelia anak saya?" },
+    { "en": "How long will you support my child after they start work?", "bm": "Berapa lama anda akan membantu anak saya selepas dia mula bekerja?" },
+    { "en": "What will you do if there is a problem at work?", "bm": "Apa yang anda akan buat jika ada masalah di tempat kerja?" }
+  ],
+  "prepare": [
+    { "en": "OKU card and MyKad", "bm": "Kad OKU dan MyKad", "hint_en": "JKM needs these to register for the Job Coach Service.", "hint_bm": "JKM memerlukan ini untuk mendaftar Perkhidmatan Job Coach." },
+    { "en": "A list of your child's strengths", "bm": "Senarai kekuatan anak anda", "hint_en": "Tasks they do well at home, like sorting, cleaning or using a computer.", "hint_bm": "Tugas yang dia buat dengan baik di rumah, seperti menyusun, membersih atau guna komputer." },
+    { "en": "Practise work habits", "bm": "Latih tabiat kerja", "hint_en": "Finish a task on time, follow a routine, ask for help.", "hint_bm": "Siapkan tugas tepat pada masa, ikut rutin, minta bantuan." },
+    { "en": "Practise travel and money", "bm": "Latih perjalanan dan urusan wang", "hint_en": "Go to a familiar place, pay for a meal, count change.", "hint_bm": "Pergi ke tempat biasa, bayar makanan, kira baki." }
+  ]
+}

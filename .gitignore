@@ -1,0 +1,17 @@
+# Packages (rebuilt with npm install)
+node_modules/
+
+# Build output
+client/dist/
+
+# Local database and secrets (never upload)
+server/data/
+*.db
+.env
+.env.*
+!.env.example
+
+# Editor and system files
+.DS_Store
+Thumbs.db
+*.log

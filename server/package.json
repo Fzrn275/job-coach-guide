@@ -1,0 +1,21 @@
+{
+  "name": "@job-coach-guide/server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for the Job Coach Guide (Express + SQLite)",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/index.js",
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
+    "reset-db": "node -e \"require('fs').rmSync('./data',{recursive:true,force:true});console.log('Database deleted. It will be rebuilt from seed.json on the next start.')\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+### Try the API from VS Code: install the "REST Client" extension, start the app (npm run dev),
+### then click "Send Request" above any request below.
+
+GET http://localhost:4000/api/health
+
+###
+GET http://localhost:4000/api/towns?lang=bm
+
+###
+GET http://localhost:4000/api/towns/sibu/pathway?level=mod
+
+###
+GET http://localhost:4000/api/towns/kuching/places?level=all
+
+###
+POST http://localhost:4000/api/reports
+Content-Type: application/json
+
+{ "townId": "sibu", "placeId": "mcc-sibu", "message": "Testing the report form." }
+
+###
+# Needs ADMIN_TOKEN set in server/.env
+GET http://localhost:4000/api/admin/reports
+x-admin-token: change-me
