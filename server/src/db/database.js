@@ -54,6 +54,14 @@ CREATE TABLE IF NOT EXISTS feedback (
   town_id TEXT, level TEXT,
   rating TEXT NOT NULL CHECK (rating IN ('yes','some','no'))
 );
+-- Usability test timing (Gate 3 pass mark): how long from opening the app to reaching
+-- the contacts page. Anonymous: a random id made by the browser, no personal details.
+CREATE TABLE IF NOT EXISTS task_times (
+  session_id TEXT PRIMARY KEY,
+  started_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f', 'now')),  -- with milliseconds
+  finished_at TEXT,
+  seconds INTEGER
+);
 `;
 
 /** Insert the starting data only when the tables are empty. */

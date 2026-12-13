@@ -21,7 +21,11 @@ after(() => server.close());
 
 const get = (path) => fetch(base + path);
 const send = (method, path, body, headers = {}) =>
-  fetch(base + path, { method, headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+  fetch(base + path, {
+    method,
+    headers: { 'content-type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  });
 
 test('health check answers ok', async () => {
   const res = await get('/health');
@@ -31,7 +35,10 @@ test('health check answers ok', async () => {
 
 test('towns are listed in order, in English and Malay', async () => {
   const en = await (await get('/towns')).json();
-  assert.deepEqual(en.map((t) => t.id), ['sibu', 'kuching', 'other']);
+  assert.deepEqual(
+    en.map((t) => t.id),
+    ['sibu', 'kuching', 'other'],
+  );
   const bm = await (await get('/towns?lang=bm')).json();
   assert.equal(bm[2].name, 'Bandar lain di Sarawak');
 });
@@ -55,7 +62,10 @@ test('places we checked and excluded are shown as "not listed"', async () => {
 
 test('pathway: job coaching, then skills, then prepare at home', async () => {
   const body = await (await get('/towns/sibu/pathway?level=mod')).json();
-  assert.deepEqual(body.steps.map((s) => s.key), ['jobcoach', 'skills', 'home']);
+  assert.deepEqual(
+    body.steps.map((s) => s.key),
+    ['jobcoach', 'skills', 'home'],
+  );
 });
 
 test('pathway for other towns still starts with JKM', async () => {
@@ -75,7 +85,11 @@ test('US4 and US6: 4 coach questions and 4 preparation items', async () => {
 });
 
 test('US9: a report is saved, and a too-short one is refused', async () => {
-  const ok = await send('POST', '/reports', { townId: 'sibu', placeId: 'mcc-sibu', message: 'The phone number has changed.' });
+  const ok = await send('POST', '/reports', {
+    townId: 'sibu',
+    placeId: 'mcc-sibu',
+    message: 'The phone number has changed.',
+  });
   assert.equal(ok.status, 201);
   const bad = await send('POST', '/reports', { message: 'no' });
   assert.equal(bad.status, 400);
@@ -88,10 +102,32 @@ test('US10: feedback accepts yes/some/no only', async () => {
 
 test('US8: admin needs the token, then can update a place', async () => {
   assert.equal((await send('PATCH', '/admin/places/mcc-sibu', { phone: '084-000000' })).status, 401);
-  const res = await send('PATCH', '/admin/places/mcc-sibu', { phone: '084-219914', source: 'Phone check by team' }, { 'x-admin-token': TOKEN });
+  const res = await send(
+    'PATCH',
+    '/admin/places/mcc-sibu',
+    { phone: '084-219914', source: 'Phone check by team' },
+    { 'x-admin-token': TOKEN },
+  );
   assert.equal(res.status, 200);
   const place = await res.json();
   assert.equal(place.source, 'Phone check by team');
   const reports = await (await fetch(`${base}/admin/reports`, { headers: { 'x-admin-token': TOKEN } })).json();
   assert.ok(reports.length >= 1);
+});
+
+test('task timing: start, finish once, and admin summary', async () => {
+  assert.equal((await send('POST', '/task-times/start', { sessionId: 'abc' })).status, 400);
+  assert.equal((await send('POST', '/task-times/finish', { sessionId: 'never-started-1' })).status, 404);
+  assert.equal((await send('POST', '/task-times/start', { sessionId: 'tester-0001' })).status, 201);
+  assert.equal((await send('POST', '/task-times/start', { sessionId: 'tester-0001' })).status, 201);
+  const first = await (await send('POST', '/task-times/finish', { sessionId: 'tester-0001' })).json();
+  assert.ok(Number.isInteger(first.seconds) && first.seconds >= 0);
+  await send('POST', '/task-times/start', { sessionId: 'tester-0002' });
+  const summary = await (
+    await fetch(`${base}/admin/task-times/summary`, { headers: { 'x-admin-token': TOKEN } })
+  ).json();
+  assert.equal(summary.started, 2);
+  assert.equal(summary.finished, 1);
+  assert.equal(summary.withinLimit, 1);
+  assert.equal(summary.limitSeconds, 180);
 });

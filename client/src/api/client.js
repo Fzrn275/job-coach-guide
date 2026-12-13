@@ -21,4 +21,6 @@ export const api = {
   content: (lang) => request(`/content?lang=${lang}`),
   report: (data) => request('/reports', { method: 'POST', body: JSON.stringify(data) }),
   feedback: (data) => request('/feedback', { method: 'POST', body: JSON.stringify(data) }),
+  taskStart: (sessionId) => request('/task-times/start', { method: 'POST', body: JSON.stringify({ sessionId }) }),
+  taskFinish: (sessionId) => request('/task-times/finish', { method: 'POST', body: JSON.stringify({ sessionId }) }),
 };

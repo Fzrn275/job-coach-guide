@@ -5,6 +5,7 @@ import cors from 'cors';
 import { guideRouter } from './routes/guide.js';
 import { submissionsRouter } from './routes/submissions.js';
 import { adminRouter } from './routes/admin.js';
+import { taskTimesRouter } from './routes/taskTimes.js';
 import { HttpError } from './errors.js';
 
 /**
@@ -18,6 +19,7 @@ export function createApp({ db, adminToken = '', corsOrigin = 'http://localhost:
   app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'job-coach-guide-api' }));
   app.use('/api', guideRouter(db));
   app.use('/api', submissionsRouter(db));
+  app.use('/api', taskTimesRouter(db));
   app.use('/api/admin', adminRouter(db, adminToken));
 
   app.use((_req, _res, next) => next(new HttpError(404, 'Not found')));
