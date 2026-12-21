@@ -31,6 +31,14 @@ The app is online for usability testing (T22), so parents can open it with a lin
 - Database safety: visitors can only read the guide tables and call four functions (save a report, save feedback, start and finish the timer). They cannot read reports, feedback or timing (`supabase/migrations/`).
 - A privacy note at the bottom of every page says what the test version saves, in English and Malay.
 
+## Version 1.2.1 (Sprint 2, 21 Dec 2026)
+
+Found by F.E.D. when checking the live site on 21 Dec: the Directions button searched Google Maps by address, so Google guessed the place.
+
+- JKM Sibu opened a list of 4 results with the wrong building first. MCC opened a different listing next door with another phone number. JKM Sarawak (Kuching) opened a pin in the city centre, about 5 km from the office on Jalan Siol Kanan.
+- Fix: each place now stores its Google Maps place ID (`maps_place_id`), and Directions opens that exact listing. Checked: each listing's phone number matches the app.
+- Places with no address (PIBAKAT, JKM Sarawak for other towns) have no Directions button, as before.
+
 ## Planned for Sprint 2
 
 - US7: "Ask us on WhatsApp" button (team number needed).

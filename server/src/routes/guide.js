@@ -22,6 +22,7 @@ function toPlace(row, lang) {
     phone: row.phone,
     phoneNote: row[`phone_note_${lang}`],
     address: row.address,
+    mapsPlaceId: row.maps_place_id ?? null,
     email: row.email,
     emailNote: row[`email_note_${lang}`],
     website: row.website,

@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS places (
   what_en TEXT, what_bm TEXT,
   phone TEXT, phone_note_en TEXT, phone_note_bm TEXT,
   address TEXT,
+  maps_place_id TEXT,                -- Google Maps place ID, so Directions opens the exact listing
   email TEXT, email_note_en TEXT, email_note_bm TEXT,
   website TEXT,
   levels TEXT NOT NULL,              -- comma list: low,mod,sig
@@ -97,6 +98,9 @@ export function openDatabase(path) {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA foreign_keys = ON;');
   db.exec(SCHEMA);
+  // Databases made before v1.2.1 do not have the map ID column yet: add it.
+  const cols = db.prepare('PRAGMA table_info(places)').all().map((c) => c.name);
+  if (!cols.includes('maps_place_id')) db.exec('ALTER TABLE places ADD COLUMN maps_place_id TEXT');
   seed(db);
   return db;
 }

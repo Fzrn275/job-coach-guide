@@ -45,3 +45,5 @@ delete from feedback; delete from reports; delete from task_times;
 ## Changing a place's details online
 
 Supabase dashboard → Table Editor → `places`. Change the cell, and set `last_checked` to today. Also change `server/src/data/seed.json` so the laptop version matches.
+
+If a place moves or gets a new address, also update `maps_place_id` (its Google Maps place ID), or Directions will still open the old listing. To find the ID, search the place on Google's [Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder) and copy the ID that starts with `ChIJ`. Leave it empty if unsure: Directions then searches by address.

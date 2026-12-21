@@ -9,6 +9,7 @@ export const EDITABLE_PLACE_FIELDS = [
   'phone_note_en',
   'phone_note_bm',
   'address',
+  'maps_place_id',
   'email',
   'email_note_en',
   'email_note_bm',

@@ -48,6 +48,8 @@ test('US2: job coaching places come first', async () => {
   const body = await (await get('/towns/sibu/places')).json();
   assert.equal(body.places[0].kind, 'jobcoach');
   assert.equal(body.places[0].phone, '084-330675');
+  // Directions open the exact Google Maps listing (found wrong on 21 Dec).
+  assert.equal(body.places[0].mapsPlaceId, 'ChIJV6p_Fch_9zERclqfzWU2Ikg');
 });
 
 test('US5: low support hides skills-training places', async () => {

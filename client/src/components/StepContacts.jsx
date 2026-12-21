@@ -8,7 +8,10 @@ import { Loader, StepHeader } from './Common.jsx';
 import { ReportDialog } from './ReportDialog.jsx';
 
 function PlaceCard({ t, lang, place, onReport }) {
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address ?? place.name)}`;
+  // With a place ID, Google Maps opens that exact listing instead of guessing from the address.
+  const mapUrl =
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address ?? place.name)}` +
+    (place.mapsPlaceId ? `&query_place_id=${encodeURIComponent(place.mapsPlaceId)}` : '');
   return (
     <article className="card">
       <h3>{place.name}</h3>
