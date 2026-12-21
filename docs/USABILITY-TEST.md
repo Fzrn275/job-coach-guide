@@ -10,7 +10,7 @@ Written on 21 Dec 2026. The pass mark (T03) was set on 13 Dec 2026, before any t
 | How we reach them | MCC (Sibu), PIBAKAT (Kuching) and MARF staff forward the link; each team member also brings at least 1 tester |
 | How they test     | On their own phone, on their own, with no one watching (remote, unmoderated)                                  |
 | Link              | https://job-coach-guide.vercel.app                                                                            |
-| When              | 21 to 23 Dec 2026                                                                                             |
+| When              | 21 to 26 Dec 2026 (Christmas week, so the groups get until Saturday 26 Dec to share the link)                 |
 | Before testing    | Clear the practice data (see [DEPLOYMENT.md](DEPLOYMENT.md))                                                  |
 
 ## Consent and privacy
