@@ -15,30 +15,44 @@ export const STRINGS = {
     notSureDesc: 'See every option for your town.',
     pathTitle: 'Your recommended pathway',
     notListed: 'Not listed',
-    otherNote: 'We are starting with Sibu and Kuching. For other towns, the state welfare helpline can tell you where your nearest welfare office is.',
+    otherNote:
+      'We are starting with Sibu and Kuching. For other towns, the state welfare helpline can tell you where your nearest welfare office is.',
     toContacts: 'View contacts and addresses',
     contactsIn: (town) => `Contacts in ${town}`,
     contactsLead: 'Call first to check the service is open for your child. Bring the items in Step 5.',
-    phone: 'Phone', address: 'Address', email: 'Email',
-    call: (p) => `Call ${p}`, directions: 'Directions', website: 'Website',
-    lastChecked: 'Last checked by our team:', source: 'Source:',
+    phone: 'Phone',
+    address: 'Address',
+    email: 'Email',
+    call: (p) => `Call ${p}`,
+    directions: 'Directions',
+    website: 'Website',
+    lastChecked: 'Last checked by our team:',
+    source: 'Source:',
     report: 'Report a wrong detail or suggest a place',
     toPrepare: 'Next: check and prepare',
     prepTitle: 'Check the coach, prepare at home',
     questionsTitle: 'Ask the job coach these 4 questions',
     questionsLead: 'A good coach can answer all four clearly.',
     prepareTitle: 'Get these ready before you call',
-    copy: 'Copy my checklist', copied: 'Checklist copied',
+    copy: 'Copy my checklist',
+    copied: 'Checklist copied',
     copyFail: 'Copy did not work on this phone. Please take a screenshot instead.',
     helpfulTitle: 'Was this guide helpful?',
-    yes: 'Yes', some: 'A little', no: 'No',
+    yes: 'Yes',
+    some: 'A little',
+    no: 'No',
     thanks: 'Thank you! This helps us improve the guide.',
     again: 'Start again',
     reportTitle: 'Report a wrong detail or suggest a place',
     reportLead: 'Tell us what is wrong or missing. Please do not write any names or phone numbers of family members.',
     reportPlaceholder: 'For example: the phone number for this centre has changed.',
-    send: 'Send', cancel: 'Cancel', sent: 'Thank you. Our team will check it.',
-    footer: 'Made by Spectrum Workforce, UTS students working with MARF. We check each place ourselves, but services can change: always call first.',
+    send: 'Send',
+    cancel: 'Cancel',
+    sent: 'Thank you. Our team will check it.',
+    footer:
+      'Made by Spectrum Workforce, UTS students working with MARF. We check each place ourselves, but services can change: always call first.',
+    privacy:
+      'This test version saves how long it takes to reach the contacts page and your answer to "Was this guide helpful?". It never asks for or saves your name, phone number or email.',
   },
   bm: {
     app: 'Panduan Job Coach',
@@ -55,38 +69,53 @@ export const STRINGS = {
     notSureDesc: 'Lihat semua pilihan untuk bandar anda.',
     pathTitle: 'Langkah yang dicadangkan untuk anda',
     notListed: 'Tidak disenaraikan',
-    otherNote: 'Kami bermula dengan Sibu dan Kuching. Untuk bandar lain, talian bantuan kebajikan negeri boleh memberitahu pejabat kebajikan yang paling dekat.',
+    otherNote:
+      'Kami bermula dengan Sibu dan Kuching. Untuk bandar lain, talian bantuan kebajikan negeri boleh memberitahu pejabat kebajikan yang paling dekat.',
     toContacts: 'Lihat nombor dan alamat',
     contactsIn: (town) => `Hubungi di ${town}`,
     contactsLead: 'Telefon dahulu untuk pastikan perkhidmatan ini terbuka untuk anak anda. Bawa barang di Langkah 5.',
-    phone: 'Telefon', address: 'Alamat', email: 'E-mel',
-    call: (p) => `Telefon ${p}`, directions: 'Arah jalan', website: 'Laman web',
-    lastChecked: 'Kali terakhir disemak oleh kami:', source: 'Sumber:',
+    phone: 'Telefon',
+    address: 'Alamat',
+    email: 'E-mel',
+    call: (p) => `Telefon ${p}`,
+    directions: 'Arah jalan',
+    website: 'Laman web',
+    lastChecked: 'Kali terakhir disemak oleh kami:',
+    source: 'Sumber:',
     report: 'Laporkan maklumat salah atau cadangkan tempat',
     toPrepare: 'Seterusnya: semak dan bersedia',
     prepTitle: 'Semak job coach, bersedia di rumah',
     questionsTitle: 'Tanya job coach 4 soalan ini',
     questionsLead: 'Job coach yang baik boleh menjawab keempat-empat soalan dengan jelas.',
     prepareTitle: 'Sediakan perkara ini sebelum anda telefon',
-    copy: 'Salin senarai semak saya', copied: 'Senarai semak disalin',
+    copy: 'Salin senarai semak saya',
+    copied: 'Senarai semak disalin',
     copyFail: 'Salinan tidak berjaya di telefon ini. Sila ambil tangkapan skrin.',
     helpfulTitle: 'Adakah panduan ini membantu?',
-    yes: 'Ya', some: 'Sedikit', no: 'Tidak',
+    yes: 'Ya',
+    some: 'Sedikit',
+    no: 'Tidak',
     thanks: 'Terima kasih! Ini membantu kami menambah baik panduan ini.',
     again: 'Mula semula',
     reportTitle: 'Laporkan maklumat salah atau cadangkan tempat',
     reportLead: 'Beritahu kami apa yang salah atau tiada. Sila jangan tulis nama atau nombor telefon ahli keluarga.',
     reportPlaceholder: 'Contoh: nombor telefon pusat ini sudah berubah.',
-    send: 'Hantar', cancel: 'Batal', sent: 'Terima kasih. Pasukan kami akan menyemaknya.',
-    footer: 'Dibuat oleh Spectrum Workforce, pelajar UTS yang bekerjasama dengan MARF. Kami menyemak setiap tempat sendiri, tetapi perkhidmatan boleh berubah: sila telefon dahulu.',
+    send: 'Hantar',
+    cancel: 'Batal',
+    sent: 'Terima kasih. Pasukan kami akan menyemaknya.',
+    footer:
+      'Dibuat oleh Spectrum Workforce, pelajar UTS yang bekerjasama dengan MARF. Kami menyemak setiap tempat sendiri, tetapi perkhidmatan boleh berubah: sila telefon dahulu.',
+    privacy:
+      'Versi ujian ini menyimpan masa yang diambil untuk sampai ke halaman hubungan dan jawapan anda kepada "Adakah panduan ini membantu?". Ia tidak pernah meminta atau menyimpan nama, nombor telefon atau e-mel anda.',
   },
 };
 
 /** Turn "2026-12-01" into "1 Dec 2026" (or "1 Dis 2026" in Malay). */
 export function formatDate(iso, lang) {
   const [y, m, d] = iso.split('-').map(Number);
-  const months = lang === 'bm'
-    ? ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis']
-    : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const months =
+    lang === 'bm'
+      ? ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis']
+      : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return `${d} ${months[m - 1]} ${y}`;
 }

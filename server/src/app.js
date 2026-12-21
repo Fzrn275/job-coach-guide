@@ -1,5 +1,5 @@
 // Builds the Express app. Kept separate from index.js so tests can create an app
-// with an in-memory database without starting a real server.
+// with an in-memory database (or any other store) without starting a real server.
 import express from 'express';
 import cors from 'cors';
 import { guideRouter } from './routes/guide.js';
@@ -9,18 +9,20 @@ import { taskTimesRouter } from './routes/taskTimes.js';
 import { HttpError } from './errors.js';
 
 /**
- * @param {{ db: import('node:sqlite').DatabaseSync, adminToken?: string, corsOrigin?: string }} options
+ * @param {{ store: object, adminToken?: string, corsOrigin?: string }} options
+ *   store: the database, from src/store (SQLite on the laptop, Supabase online)
  */
-export function createApp({ db, adminToken = '', corsOrigin = 'http://localhost:5173' }) {
+export function createApp({ store, adminToken = '', corsOrigin = 'http://localhost:5173' }) {
   const app = express();
-  app.use(cors({ origin: corsOrigin.split(',').map((o) => o.trim()) }));
+  // CORS is only needed when the website and the API run on different addresses (laptop dev).
+  if (corsOrigin) app.use(cors({ origin: corsOrigin.split(',').map((o) => o.trim()) }));
   app.use(express.json({ limit: '20kb' }));
 
-  app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'job-coach-guide-api' }));
-  app.use('/api', guideRouter(db));
-  app.use('/api', submissionsRouter(db));
-  app.use('/api', taskTimesRouter(db));
-  app.use('/api/admin', adminRouter(db, adminToken));
+  app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'job-coach-guide-api', database: store.kind }));
+  app.use('/api', guideRouter(store));
+  app.use('/api', submissionsRouter(store));
+  app.use('/api', taskTimesRouter(store));
+  app.use('/api/admin', adminRouter(store, adminToken));
 
   app.use((_req, _res, next) => next(new HttpError(404, 'Not found')));
   // One place to turn errors into JSON answers.

@@ -13,32 +13,32 @@
 - **Backend (`server/`)**: Node.js with Express 5.
   - `src/app.js` builds the app.
   - `src/routes/` holds the routes: `guide.js` (read data), `submissions.js` (reports and feedback) and `admin.js` (updates).
-  - `src/db/database.js` creates the tables and loads `src/data/seed.json`.
-- **Database**: SQLite, using Node's built-in `node:sqlite`, so there is nothing extra to install. It is one file on disk, which is easy for laptop testing.
+  - `src/store/` is the only part that talks to a database. `sqliteStore.js` is used on laptops and in tests; `supabaseStore.js` is used online. `index.js` picks one: Supabase when `SUPABASE_URL` is set, otherwise SQLite.
+  - `src/db/database.js` creates the SQLite tables and loads `src/data/seed.json`.
+- **Database**: SQLite on a laptop (Node's built-in `node:sqlite`, nothing to install) and Supabase PostgreSQL online. The online tables and safety rules are in `supabase/migrations/`.
 
 ## Why these choices
 
-| Choice | Reason |
-| --- | --- |
-| Web app, not a phone app | Families open one link; nothing to install (Gate 2, MVP form) |
-| React | Our team already knows React from earlier projects |
-| Separate Express API | The same API can later serve a MARF admin screen or another app |
-| SQLite | No account or setup needed while we test on laptops. The schema is plain SQL, so it can move to PostgreSQL (for example Supabase) when we go online |
-| Seed file with sources | Every place records its source, last-checked date and Evidence Register ID, so the data can be traced (Gate rubric B) |
+| Choice                   | Reason                                                                                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web app, not a phone app | Families open one link; nothing to install (Gate 2, MVP form)                                                                                       |
+| React                    | Our team already knows React from earlier projects                                                                                                  |
+| Separate Express API     | The same API can later serve a MARF admin screen or another app                                                                                     |
+| SQLite                   | No account or setup needed while we test on laptops. The schema is plain SQL, so it can move to PostgreSQL (for example Supabase) when we go online |
+| Seed file with sources   | Every place records its source, last-checked date and Evidence Register ID, so the data can be traced (Gate rubric B)                               |
 
 ## Data model
 
-| Table | Holds |
-| --- | --- |
-| `towns` | Sibu, Kuching, Other |
-| `levels` | Low, moderate, significant support |
-| `places` | Services with contacts, which levels they suit, source, last checked date and evidence ID |
-| `not_listed` | Places we checked and decided not to list, with the reason |
-| `reports` | Reports of wrong details from families (no personal data) |
-| `feedback` | "Was this helpful?" answers (no personal data) |
+| Table        | Holds                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------------- |
+| `towns`      | Sibu, Kuching, Other                                                                        |
+| `levels`     | Low, moderate, significant support                                                          |
+| `places`     | Services with contacts, which levels they suit, source, last checked date and evidence ID   |
+| `not_listed` | Places we checked and decided not to list, with the reason                                  |
+| `reports`    | Reports of wrong details from families (no personal data)                                   |
+| `feedback`   | "Was this helpful?" answers (no personal data)                                              |
+| `task_times` | Usability test timing: a random visit id, start and finish time, seconds (no personal data) |
 
-## Going online later
+## Online
 
-1. Frontend → a static host (for example Vercel or Netlify): `npm run build -w client`, then set `VITE_API_URL` to the backend address.
-2. Backend → a Node host (for example Render), with `CORS_ORIGIN` set to the frontend address.
-3. Move the database to a hosted PostgreSQL so data is not lost when the server restarts.
+The app went online on 21 Dec 2026: Vercel runs the website and `api/index.js`, and Supabase holds the data. See [DEPLOYMENT.md](DEPLOYMENT.md).

@@ -3,27 +3,9 @@
 //   x-admin-token: <token>
 import { Router } from 'express';
 import { HttpError } from '../errors.js';
+import { EDITABLE_PLACE_FIELDS as EDITABLE } from '../store/sqliteStore.js';
 
-const EDITABLE = [
-  'name_en',
-  'name_bm',
-  'what_en',
-  'what_bm',
-  'phone',
-  'phone_note_en',
-  'phone_note_bm',
-  'address',
-  'email',
-  'email_note_en',
-  'email_note_bm',
-  'website',
-  'levels',
-  'source',
-  'evidence',
-  'active',
-];
-
-export function adminRouter(db, adminToken) {
+export function adminRouter(store, adminToken) {
   const r = Router();
 
   r.use((req, _res, next) => {
@@ -32,23 +14,23 @@ export function adminRouter(db, adminToken) {
     next();
   });
 
-  r.get('/reports', (_req, res) => {
-    res.json(db.prepare('SELECT * FROM reports ORDER BY created_at DESC, id DESC').all());
+  r.get('/reports', async (_req, res) => {
+    res.json(await store.listReports());
   });
 
-  r.get('/feedback/summary', (_req, res) => {
-    const rows = db.prepare('SELECT rating, COUNT(*) AS count FROM feedback GROUP BY rating').all();
+  r.get('/feedback/summary', async (_req, res) => {
+    const rows = await store.feedbackCounts();
     const summary = { yes: 0, some: 0, no: 0 };
     for (const row of rows) summary[row.rating] = row.count;
     res.json(summary);
   });
 
   // Usability test results for the Gate 3 pass mark (3 minutes = 180 seconds).
-  r.get('/task-times/summary', (req, res) => {
+  r.get('/task-times/summary', async (req, res) => {
     const limit = Number(req.query.limitSeconds ?? 180);
     if (!Number.isInteger(limit) || limit <= 0)
       throw new HttpError(400, 'limitSeconds must be a positive whole number');
-    const sessions = db.prepare('SELECT * FROM task_times ORDER BY started_at, session_id').all();
+    const sessions = await store.listTaskTimes();
     const times = sessions
       .filter((s) => s.seconds !== null)
       .map((s) => s.seconds)
@@ -66,24 +48,18 @@ export function adminRouter(db, adminToken) {
   });
 
   // Update some fields of one place. last_checked is set to today automatically.
-  r.patch('/places/:id', (req, res) => {
-    const place = db.prepare('SELECT * FROM places WHERE id = ?').get(req.params.id);
+  r.patch('/places/:id', async (req, res) => {
+    const changes = Object.fromEntries(Object.entries(req.body ?? {}).filter(([key]) => EDITABLE.includes(key)));
+    if (!Object.keys(changes).length) throw new HttpError(400, `Send at least one of: ${EDITABLE.join(', ')}`);
+    const place = await store.updatePlace(req.params.id, changes);
     if (!place) throw new HttpError(404, 'Place not found');
-    const changes = Object.entries(req.body ?? {}).filter(([key]) => EDITABLE.includes(key));
-    if (!changes.length) throw new HttpError(400, `Send at least one of: ${EDITABLE.join(', ')}`);
-    const sets = changes.map(([key]) => `${key} = ?`).join(', ');
-    db.prepare(`UPDATE places SET ${sets}, last_checked = date('now'), updated_at = datetime('now') WHERE id = ?`).run(
-      ...changes.map(([, value]) => value),
-      place.id,
-    );
-    res.json(db.prepare('SELECT * FROM places WHERE id = ?').get(place.id));
+    res.json(place);
   });
 
-  r.patch('/reports/:id', (req, res) => {
+  r.patch('/reports/:id', async (req, res) => {
     const { status } = req.body ?? {};
     if (!['new', 'checked', 'fixed'].includes(status)) throw new HttpError(400, 'status must be new, checked or fixed');
-    const result = db.prepare('UPDATE reports SET status = ? WHERE id = ?').run(status, req.params.id);
-    if (!result.changes) throw new HttpError(404, 'Report not found');
+    if (!(await store.setReportStatus(req.params.id, status))) throw new HttpError(404, 'Report not found');
     res.json({ id: Number(req.params.id), status });
   });
 

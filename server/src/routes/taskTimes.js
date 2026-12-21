@@ -15,30 +15,23 @@ function readSessionId(req) {
   return sessionId;
 }
 
-export function taskTimesRouter(db) {
+export function taskTimesRouter(store) {
   const r = Router();
 
   // The app was opened. Sending the same id twice is fine (it is only saved once).
-  r.post('/task-times/start', (req, res) => {
+  r.post('/task-times/start', async (req, res) => {
     const sessionId = readSessionId(req);
-    db.prepare('INSERT OR IGNORE INTO task_times (session_id) VALUES (?)').run(sessionId);
+    await store.startTask(sessionId);
     res.status(201).json({ sessionId });
   });
 
   // The contacts page was reached. Only the first time counts.
-  r.post('/task-times/finish', (req, res) => {
+  r.post('/task-times/finish', async (req, res) => {
     const sessionId = readSessionId(req);
-    const row = db.prepare('SELECT * FROM task_times WHERE session_id = ?').get(sessionId);
-    if (!row) throw new HttpError(404, 'Unknown sessionId: call /task-times/start first');
-    if (row.finished_at === null) {
-      db.prepare(
-        `UPDATE task_times
-            SET finished_at = strftime('%Y-%m-%d %H:%M:%f', 'now'),
-                seconds = CAST(ROUND((julianday('now') - julianday(started_at)) * 86400) AS INTEGER)
-          WHERE session_id = ?`,
-      ).run(sessionId);
+    const seconds = await store.finishTask(sessionId);
+    if (seconds === null || seconds === undefined) {
+      throw new HttpError(404, 'Unknown sessionId: call /task-times/start first');
     }
-    const { seconds } = db.prepare('SELECT seconds FROM task_times WHERE session_id = ?').get(sessionId);
     res.json({ sessionId, seconds });
   });
 

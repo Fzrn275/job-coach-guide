@@ -49,6 +49,8 @@ GET /api/towns/sibu/pathway?level=mod
 
 ## Admin (needs the header `x-admin-token: <ADMIN_TOKEN>`)
 
+Laptop only. On the live app the admin API is turned off; use the Supabase dashboard instead (see [DEPLOYMENT.md](DEPLOYMENT.md)).
+
 | Method | Path                                         | What it does                                                                                                                                        |
 | ------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GET    | `/admin/reports`                             | All reports, newest first                                                                                                                           |

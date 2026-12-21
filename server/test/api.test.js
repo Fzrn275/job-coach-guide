@@ -4,13 +4,14 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.js';
 import { openDatabase } from '../src/db/database.js';
+import { sqliteStore } from '../src/store/sqliteStore.js';
 
 const TOKEN = 'test-token';
 let server;
 let base;
 
 before(async () => {
-  const app = createApp({ db: openDatabase(':memory:'), adminToken: TOKEN });
+  const app = createApp({ store: sqliteStore(openDatabase(':memory:')), adminToken: TOKEN });
   await new Promise((resolve) => {
     server = app.listen(0, resolve);
   });

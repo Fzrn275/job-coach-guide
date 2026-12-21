@@ -99,6 +99,7 @@ export default function App() {
 
       <footer>
         <p>{t.footer}</p>
+        <p>{t.privacy}</p>
       </footer>
       <div className={`toast${message ? ' on' : ''}`} role="status">
         {message}

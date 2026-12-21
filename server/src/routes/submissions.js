@@ -5,30 +5,26 @@ import { HttpError } from '../errors.js';
 
 const RATINGS = ['yes', 'some', 'no'];
 
-export function submissionsRouter(db) {
+export function submissionsRouter(store) {
   const r = Router();
 
-  r.post('/reports', (req, res) => {
+  r.post('/reports', async (req, res) => {
     const { townId = null, placeId = null, message } = req.body ?? {};
     const text = typeof message === 'string' ? message.trim() : '';
     if (text.length < 5) throw new HttpError(400, 'message must be at least 5 characters');
     if (text.length > 1000) throw new HttpError(400, 'message must be 1000 characters or fewer');
-    if (placeId && !db.prepare('SELECT 1 FROM places WHERE id = ?').get(placeId)) {
+    if (placeId && !(await store.placeExists(placeId))) {
       throw new HttpError(400, 'placeId does not exist');
     }
-    const result = db
-      .prepare('INSERT INTO reports (town_id, place_id, message) VALUES (?, ?, ?)')
-      .run(townId, placeId, text);
-    res.status(201).json({ id: Number(result.lastInsertRowid), status: 'new' });
+    const id = await store.addReport({ townId, placeId, message: text });
+    res.status(201).json({ id, status: 'new' });
   });
 
-  r.post('/feedback', (req, res) => {
+  r.post('/feedback', async (req, res) => {
     const { townId = null, level = null, rating } = req.body ?? {};
     if (!RATINGS.includes(rating)) throw new HttpError(400, `rating must be one of: ${RATINGS.join(', ')}`);
-    const result = db
-      .prepare('INSERT INTO feedback (town_id, level, rating) VALUES (?, ?, ?)')
-      .run(townId, level, rating);
-    res.status(201).json({ id: Number(result.lastInsertRowid) });
+    const id = await store.addFeedback({ townId, level, rating });
+    res.status(201).json({ id });
   });
 
   return r;

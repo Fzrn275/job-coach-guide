@@ -21,15 +21,47 @@
     }
   },
   "questions": [
-    { "en": "Which local employers do you already work with?", "bm": "Majikan tempatan mana yang anda sudah bekerjasama?" },
-    { "en": "How will you prepare the workplace and my child's supervisor?", "bm": "Bagaimana anda akan sediakan tempat kerja dan penyelia anak saya?" },
-    { "en": "How long will you support my child after they start work?", "bm": "Berapa lama anda akan membantu anak saya selepas dia mula bekerja?" },
-    { "en": "What will you do if there is a problem at work?", "bm": "Apa yang anda akan buat jika ada masalah di tempat kerja?" }
+    {
+      "en": "Which local employers do you already work with?",
+      "bm": "Majikan tempatan mana yang anda sudah bekerjasama?"
+    },
+    {
+      "en": "How will you prepare the workplace and my child's supervisor?",
+      "bm": "Bagaimana anda akan sediakan tempat kerja dan penyelia anak saya?"
+    },
+    {
+      "en": "How long will you support my child after they start work?",
+      "bm": "Berapa lama anda akan membantu anak saya selepas dia mula bekerja?"
+    },
+    {
+      "en": "What will you do if there is a problem at work?",
+      "bm": "Apa yang anda akan buat jika ada masalah di tempat kerja?"
+    }
   ],
   "prepare": [
-    { "en": "OKU card and MyKad", "bm": "Kad OKU dan MyKad", "hint_en": "JKM needs these to register for the Job Coach Service.", "hint_bm": "JKM memerlukan ini untuk mendaftar Perkhidmatan Job Coach." },
-    { "en": "A list of your child's strengths", "bm": "Senarai kekuatan anak anda", "hint_en": "Tasks they do well at home, like sorting, cleaning or using a computer.", "hint_bm": "Tugas yang dia buat dengan baik di rumah, seperti menyusun, membersih atau guna komputer." },
-    { "en": "Practise work habits", "bm": "Latih tabiat kerja", "hint_en": "Finish a task on time, follow a routine, ask for help.", "hint_bm": "Siapkan tugas tepat pada masa, ikut rutin, minta bantuan." },
-    { "en": "Practise travel and money", "bm": "Latih perjalanan dan urusan wang", "hint_en": "Go to a familiar place, pay for a meal, count change.", "hint_bm": "Pergi ke tempat biasa, bayar makanan, kira baki." }
+    {
+      "en": "OKU card and MyKad",
+      "bm": "Kad OKU dan MyKad",
+      "hint_en": "JKM needs these to register for the Job Coach Service.",
+      "hint_bm": "JKM memerlukan ini untuk mendaftar Perkhidmatan Job Coach."
+    },
+    {
+      "en": "A list of your child's strengths",
+      "bm": "Senarai kekuatan anak anda",
+      "hint_en": "Tasks they do well at home, like sorting, cleaning or using a computer.",
+      "hint_bm": "Tugas yang dia buat dengan baik di rumah, seperti menyusun, membersih atau guna komputer."
+    },
+    {
+      "en": "Practise work habits",
+      "bm": "Latih tabiat kerja",
+      "hint_en": "Finish a task on time, follow a routine, ask for help.",
+      "hint_bm": "Siapkan tugas tepat pada masa, ikut rutin, minta bantuan."
+    },
+    {
+      "en": "Practise travel and money",
+      "bm": "Latih perjalanan dan urusan wang",
+      "hint_en": "Go to a familiar place, pay for a meal, count change.",
+      "hint_bm": "Pergi ke tempat biasa, bayar makanan, kira baki."
+    }
   ]
 }

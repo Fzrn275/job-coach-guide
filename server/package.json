@@ -1,8 +1,8 @@
 {
   "name": "@job-coach-guide/server",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "REST API for the Job Coach Guide (Express + SQLite)",
+  "description": "REST API for the Job Coach Guide (Express; SQLite locally, Supabase online)",
   "type": "module",
   "main": "src/index.js",
   "engines": {
@@ -15,6 +15,7 @@
     "reset-db": "node -e \"require('fs').rmSync('./data',{recursive:true,force:true});console.log('Database deleted. It will be rebuilt from seed.json on the next start.')\""
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "cors": "^2.8.5",
     "express": "^5.1.0"
   }

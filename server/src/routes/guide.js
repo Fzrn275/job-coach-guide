@@ -31,55 +31,55 @@ function toPlace(row, lang) {
   };
 }
 
-export function guideRouter(db) {
+export function guideRouter(store) {
   const r = Router();
 
-  r.get('/towns', (req, res) => {
+  r.get('/towns', async (req, res) => {
     const lang = langOf(req);
-    const rows = db.prepare('SELECT * FROM towns ORDER BY sort').all();
+    const rows = await store.listTowns();
     res.json(rows.map((t) => ({ id: t.id, name: t[`name_${lang}`], region: t[`region_${lang}`] })));
   });
 
-  r.get('/levels', (req, res) => {
+  r.get('/levels', async (req, res) => {
     const lang = langOf(req);
-    const rows = db.prepare('SELECT * FROM levels ORDER BY sort').all();
+    const rows = await store.listLevels();
     res.json(rows.map((l) => ({ id: l.id, name: l[`name_${lang}`], description: l[`desc_${lang}`] })));
   });
 
   /** Helper: check the town exists and read the level filter. */
-  function townAndLevel(req) {
-    const town = db.prepare('SELECT * FROM towns WHERE id = ?').get(req.params.townId);
+  async function townAndLevel(req) {
+    const town = await store.getTown(req.params.townId);
     if (!town) throw new HttpError(404, 'Town not found');
     const level = req.query.level ?? 'all';
     if (!LEVELS.includes(level)) throw new HttpError(400, `level must be one of: ${LEVELS.join(', ')}`);
     return { town, level };
   }
 
-  function placesFor(townId, level, lang) {
-    const rows = db
-      .prepare("SELECT * FROM places WHERE town_id = ? AND active = 1 ORDER BY CASE kind WHEN 'jobcoach' THEN 0 ELSE 1 END, name_en")
-      .all(townId);
+  // Job coaching first, then by English name (the same order on SQLite and Supabase).
+  async function placesFor(townId, level, lang) {
+    const rows = await store.listPlaces(townId);
+    rows.sort((a, b) => (a.kind === b.kind ? a.name_en.localeCompare(b.name_en) : a.kind === 'jobcoach' ? -1 : 1));
     return rows.map((row) => toPlace(row, lang)).filter((p) => level === 'all' || p.levels.includes(level));
   }
 
   // US1, US2, US3, US5: places for a town, job coaching first, filtered by support level.
-  r.get('/towns/:townId/places', (req, res) => {
+  r.get('/towns/:townId/places', async (req, res) => {
     const lang = langOf(req);
-    const { town, level } = townAndLevel(req);
-    const notListed = db.prepare('SELECT * FROM not_listed WHERE town_id = ?').all(town.id);
+    const { town, level } = await townAndLevel(req);
+    const notListed = await store.listNotListed(town.id);
     res.json({
       town: { id: town.id, name: town[`name_${lang}`] },
       level,
-      places: placesFor(town.id, level, lang),
+      places: await placesFor(town.id, level, lang),
       notListed: notListed.map((n) => ({ id: n.id, name: n.name, note: n[`note_${lang}`] })),
     });
   });
 
   // The recommended pathway: job coaching first, then skills training (if any), then prepare at home.
-  r.get('/towns/:townId/pathway', (req, res) => {
+  r.get('/towns/:townId/pathway', async (req, res) => {
     const lang = langOf(req);
-    const { town, level } = townAndLevel(req);
-    const places = placesFor(town.id, level, lang);
+    const { town, level } = await townAndLevel(req);
+    const places = await placesFor(town.id, level, lang);
     const step = (key, place) => ({
       key,
       title: content.pathwaySteps[key][`title_${lang}`],

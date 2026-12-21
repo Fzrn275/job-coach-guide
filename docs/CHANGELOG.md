@@ -22,6 +22,15 @@ Changes from team testing (T02) and for the usability pass mark (T03).
 - JKM Sarawak website link fixed (the old `www` address did not open). JKM Sibu now links to its own office page on the JKM Sarawak website. Found during team testing on 9 Dec.
 - Usability test timing: the app saves, with no personal details, how long it takes from opening the app to reaching the contacts page. Testers use the app on their own, so the time is measured by the app instead of asking them to guess. Admin summary at `/api/admin/task-times/summary`.
 
+## Version 1.2.0 (Sprint 1, 21 Dec 2026)
+
+The app is online for usability testing (T22), so parents can open it with a link instead of joining our Wi-Fi.
+
+- Deployed on Vercel. The online version uses a Supabase (PostgreSQL) database in Singapore; laptops and tests still use SQLite.
+- New "store" layer (`server/src/store/`): the routes call the store, and the store talks to SQLite or Supabase.
+- Database safety: visitors can only read the guide tables and call four functions (save a report, save feedback, start and finish the timer). They cannot read reports, feedback or timing (`supabase/migrations/`).
+- A privacy note at the bottom of every page says what the test version saves, in English and Malay.
+
 ## Planned for Sprint 2
 
 - US7: "Ask us on WhatsApp" button (team number needed).
