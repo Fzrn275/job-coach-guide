@@ -44,3 +44,11 @@ Found by F.E.D. when checking the live site on 21 Dec: the Directions button sea
 - US7: "Ask us on WhatsApp" button (team number needed).
 - Admin screen for MARF volunteers (US8).
 - Fixes from usability tests with 5+ families (to be logged here with E numbers).
+
+## Version 1.2.2 (Sprint 2, 23 Dec 2026)
+
+Found by M.A.I. in his research on 22 Dec (T05): families ask for a job coach at their divisional or district welfare office, but for Kuching the app only showed the state headquarters.
+
+- New first card for Kuching: JKM Kuching (Pejabat Kebajikan Masyarakat Bahagian Kuching), 082-507111. The address and phone were checked on the JKM Sarawak website and on Google Maps on 23 Dec.
+- The state headquarters card stays as the second contact, with the 24-hour helpline.
+- Only data changed. The steps and the timer are the same, so test results before and after can be compared.

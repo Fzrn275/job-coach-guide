@@ -1,0 +1,5 @@
+-- v1.2.2: add the Kuching divisional welfare office (T05).
+-- Families go to their divisional or district office; the app only showed the state HQ for Kuching.
+insert into public.places (id, town_id, kind, name_en, name_bm, what_en, what_bm, phone, phone_note_en, phone_note_bm, address, maps_place_id, email, email_note_en, email_note_bm, website, levels, last_checked, source, evidence) values
+  ('jkm-kuching', 'kuching', 'jobcoach', 'JKM Kuching (Pejabat Kebajikan Masyarakat Bahagian Kuching)', 'JKM Kuching (Pejabat Kebajikan Masyarakat Bahagian Kuching)', 'Welfare office for the Kuching area. Ask here about the free Job Coach Service for registered OKU.', 'Pejabat kebajikan bagi kawasan Kuching. Tanya di sini tentang Perkhidmatan Job Coach percuma untuk OKU berdaftar.', '082-507111', null, null, 'Aras 8, Kompleks Islam Sarawak, Lorong P. Ramlee 5, 93400 Kuching', 'ChIJ-7v44fKn-zERVLMgXNpMBVI', null, null, null, 'https://welfare.sarawak.gov.my/web/subpage/webpage_view/94', 'low,mod,sig', '2026-12-23', 'JKM Sarawak website, Kuching office page (welfare.sarawak.gov.my)', 'to add')
+on conflict (id) do nothing;

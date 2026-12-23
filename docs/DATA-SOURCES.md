@@ -6,6 +6,7 @@ Every place in the app must have a source and a "last checked" date. Before test
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- | ------------ | ----------------------- |
 | JKM Sibu                          | 084-330675; Aras 3, Kompleks Islam Sarawak, Jalan Awang Ramli Amit, 96000 Sibu                               | JKM Sibu notices in Sarawak Tribune and New Sarawak Tribune | 1 Dec 2026   | R18                     |
 | Methodist Care Centre (MCC), Sibu | 084-219914; Agape Centre, Jalan Alan, Upper Lanang; methodistcare@hotmail.com; employment training, ages 18+ | MIND disability directory (mind.org.my)                     | 2 Dec 2026   | To add (form sent: E19) |
+| JKM Kuching (divisional office) | 082-507111; Aras 8, Kompleks Islam Sarawak, Lorong P. Ramlee 5, 93400 Kuching | JKM Sarawak website, page 94; Google Maps listing has the same phone | 23 Dec 2026 | To add |
 | JKM Sarawak, Kuching              | Helpline Kebajikan 082-514141 (24 hours); Wisma Kebajikan, Off Jalan Siol Kanan, 93050 Kuching               | Sarawak Tribune (helpline); MIND directory (address)        | 8 Dec 2026   | To add                  |
 | PIBAKAT (YAS), Kuching            | pibakat@gmail.com (being confirmed)                                                                          | MIND disability directory                                   | 2 Dec 2026   | To add (form sent: E19) |
 

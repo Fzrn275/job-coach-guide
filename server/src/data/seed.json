@@ -98,6 +98,28 @@
       "evidence": "E19 (form sent to MCC)"
     },
     {
+      "id": "jkm-kuching",
+      "town_id": "kuching",
+      "kind": "jobcoach",
+      "name_en": "JKM Kuching (Pejabat Kebajikan Masyarakat Bahagian Kuching)",
+      "name_bm": "JKM Kuching (Pejabat Kebajikan Masyarakat Bahagian Kuching)",
+      "what_en": "Welfare office for the Kuching area. Ask here about the free Job Coach Service for registered OKU.",
+      "what_bm": "Pejabat kebajikan bagi kawasan Kuching. Tanya di sini tentang Perkhidmatan Job Coach percuma untuk OKU berdaftar.",
+      "phone": "082-507111",
+      "phone_note_en": null,
+      "phone_note_bm": null,
+      "address": "Aras 8, Kompleks Islam Sarawak, Lorong P. Ramlee 5, 93400 Kuching",
+      "maps_place_id": "ChIJ-7v44fKn-zERVLMgXNpMBVI",
+      "email": null,
+      "email_note_en": null,
+      "email_note_bm": null,
+      "website": "https://welfare.sarawak.gov.my/web/subpage/webpage_view/94",
+      "levels": "low,mod,sig",
+      "last_checked": "2026-12-23",
+      "source": "JKM Sarawak website, Kuching office page (welfare.sarawak.gov.my)",
+      "evidence": "to add"
+    },
+    {
       "id": "jkm-sarawak-kch",
       "town_id": "kuching",
       "kind": "jobcoach",
