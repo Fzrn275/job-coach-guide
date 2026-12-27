@@ -41,7 +41,7 @@ Found by F.E.D. when checking the live site on 21 Dec: the Directions button sea
 
 ## Planned for Sprint 2
 
-- US7: "Ask us on WhatsApp" button (team number needed).
+- US7: "Ask us on WhatsApp" button. Dropped on 23 Dec: the site is public, so anyone could see a member's phone number.
 - Admin screen for MARF volunteers (US8).
 - Fixes from usability tests with 5+ families (to be logged here with E numbers).
 

@@ -101,7 +101,7 @@ To start the database again from the seed data: `npm run reset-db -w server`.
 | US4  | Questions to ask a job coach    | Step 5, `GET /api/content`                           |
 | US5  | Choose my child's support level | Step 2, `?level=` filter                             |
 | US6  | Steps to prepare at home        | Step 5, `GET /api/content`                           |
-| US7  | Ask a real person on WhatsApp   | Planned for Sprint 2                                 |
+| US7  | Ask a real person on WhatsApp   | Dropped on 23 Dec 2026 (T07)                         |
 | US8  | MARF volunteer updates the list | `PATCH /api/admin/places/:id` (admin screen planned) |
 | US9  | Report a wrong detail           | Report form, `POST /api/reports`                     |
 | US10 | Say if the guide helped         | Step 5, `POST /api/feedback`                         |
